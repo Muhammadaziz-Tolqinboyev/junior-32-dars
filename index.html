@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSS Animatsiya | PDP Junior</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #08E1F0;
+      --white: #ffffff;
+      --dark: #083036;
+    }
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: var(--white);
+      color: var(--dark);
+      margin: 0; padding: 0;
+      overflow: hidden;
+      width: 100vw; height: 100vh;
+    }
+    
+    /* Fon animatsiyasi */
+    .bg-shapes {
+      position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+      z-index: 0; pointer-events: none; overflow: hidden;
+    }
+    .shape {
+      position: absolute; border: 4px solid var(--primary);
+      opacity: 0.2; border-radius: 50%;
+      animation: floatShape 10s infinite linear alternate;
+    }
+    @keyframes floatShape {
+      0% { transform: translateY(100vh) scale(0.5); opacity: 0.5; }
+      100% { transform: translateY(-20vh) scale(1.5); opacity: 0; }
+    }
+    
+    /* Slider asosiy */
+    .slide-container { position: relative; width: 100%; height: 100%; z-index: 10; }
+    .slide {
+      position: absolute; top: 0; left: 0; width: 100%; height: calc(100% - 80px);
+      padding: 80px 40px 20px;
+      opacity: 0; transform: scale(0.95) translateY(30px);
+      transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+      pointer-events: none;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+    }
+    .slide.active { opacity: 1; transform: scale(1) translateY(0); pointer-events: auto; }
+    .slide.prev { transform: scale(0.95) translateY(-30px); }
+    
+    /* Logo */
+    .logo {
+      position: absolute; top: 20px; left: 30px; font-weight: 900; font-size: 24px;
+      color: var(--dark); z-index: 50; display: flex; align-items: center; gap: 10px;
+    }
+    .logo-box {
+      background-color: var(--primary); color: var(--dark);
+      padding: 5px 12px; border-radius: 12px; font-weight: 900;
+    }
+    
+    /* Kartochka */
+    .card {
+      background-color: var(--white); border: 4px solid var(--primary);
+      border-radius: 24px; padding: 30px; box-shadow: 10px 10px 0px var(--dark);
+      width: 90%; max-width: 950px; max-height: 100%;
+      display: flex; flex-direction: column; align-items: center; text-align: center;
+    }
+    
+    /* Kod bloki */
+    .code-block {
+      background-color: var(--dark); color: var(--primary);
+      padding: 15px; border-radius: 12px; font-family: monospace; font-size: 16px;
+      text-align: left; width: 100%; font-weight: bold; margin-top: 15px;
+    }
+    
+    /* Pastki boshqaruv tugmalari */
+    .controls {
+      position: absolute; bottom: 0; left: 0; width: 100%; height: 80px;
+      display: flex; justify-content: space-between; align-items: center; padding: 0 40px;
+      background-color: var(--white); border-top: 2px solid rgba(8, 48, 54, 0.1); z-index: 50;
+    }
+    .btn {
+      background-color: var(--dark); color: var(--white);
+      padding: 12px 24px; border-radius: 50px; font-weight: bold; cursor: pointer;
+      border: 3px solid var(--dark); transition: all 0.2s; text-transform: uppercase;
+    }
+    .btn:hover { background-color: var(--primary); color: var(--dark); transform: scale(1.05); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+    
+    .dots { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; max-width: 50%; }
+    .dot { width: 12px; height: 12px; border-radius: 50%; background-color: rgba(8, 48, 54, 0.3); transition: 0.3s; }
+    .dot.active { background-color: var(--primary); transform: scale(1.5); border: 2px solid var(--dark); }
+    
+    /* Interaktiv IDE */
+    .editor-container { display: flex; width: 100%; height: 260px; gap: 20px; margin-top: 15px; }
+    textarea.code-input {
+      flex: 1; background-color: var(--dark); color: var(--white);
+      border-radius: 16px; padding: 15px; font-family: monospace; resize: none;
+      border: 2px solid var(--primary); outline: none; font-size: 15px; font-weight: bold;
+    }
+    .preview-box {
+      flex: 1; background-color: var(--white); border-radius: 16px;
+      border: 4px dashed var(--primary); overflow: hidden; position: relative;
+    }
+    iframe { width: 100%; height: 100%; border: none; }
+    
+    /* Quiz */
+    .quiz-btn {
+      background-color: var(--white); color: var(--dark);
+      border: 3px solid var(--dark); padding: 15px; border-radius: 16px;
+      font-weight: bold; cursor: pointer; width: 100%; font-size: 16px; transition: 0.2s;
+    }
+    .quiz-btn:hover { background-color: var(--primary); }
+    .quiz-btn.wrong { background-color: var(--dark); color: var(--white); animation: shake 0.4s; border-color: var(--primary); }
+    .quiz-btn.correct { background-color: var(--primary); color: var(--dark); border-color: var(--dark); transform: scale(1.05); }
+    
+    @keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-10px); } 75% { transform: translateX(10px); } }
+    
+    .highlight-bg { background-color: var(--dark); color: var(--primary); padding: 2px 8px; border-radius: 6px; }
+    .badge { background: var(--primary); color: var(--dark); padding: 2px 10px; border-radius: 20px; border: 2px solid var(--dark); font-weight: 800;}
+    
+    /* Demo Animatsiyalar */
+    .transition-box {
+      width: 100px; height: 100px; background-color: var(--primary); border: 4px solid var(--dark); border-radius: 16px;
+      display: flex; align-items: center; justify-content: center; font-weight: 900; cursor: pointer;
+      transition: all 1s ease-in-out; /* TRANSITION */
+    }
+    .transition-box:hover { transform: scale(1.5) rotate(45deg); background-color: var(--dark); color: var(--primary); border-radius: 50%; }
+    
+    .animation-box {
+      width: 80px; height: 80px; background-color: var(--dark); border: 4px solid var(--primary); border-radius: 50%;
+      display: flex; align-items: center; justify-content: center; font-weight: 900; color: var(--white);
+      animation: bounce 1s infinite alternate; /* ANIMATION */
+    }
+    @keyframes bounce {
+      0% { transform: translateY(0); }
+      100% { transform: translateY(-50px); }
+    }
+    
+    .loader-spinner {
+      width: 60px; height: 60px; border: 8px solid rgba(8, 225, 240, 0.3); border-top: 8px solid var(--dark); border-radius: 50%;
+      animation: spin 1s infinite linear;
+    }
+    @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+  </style>
+</head>
+<body>
+  
+  <div class="bg-shapes" id="shapes"></div>
+  <div class="logo">
+    <img src="./logo.png" width="100" alt="">
+  </div>
+  
+  <div class="slide-container" id="slider">
+    
+    <!-- 1. Intro -->
+    <div class="slide active">
+      <div class="card">
+        <div class="text-[70px] mb-2 animation-box">🎬</div>
+        <h1 class="text-4xl md:text-5xl font-black mb-4 text-[#083036] uppercase tracking-wide mt-4">
+          Kino Yaratamiz!
+        </h1>
+        <p class="text-xl md:text-3xl font-bold mt-2 border-b-4 border-[#08E1F0] pb-4 text-[#083036]">
+          CSS Transition va Animation
+        </p>
+        <p class="mt-6 text-xl font-medium text-center text-gray-700">
+          Saytimizdagi zerikarli rasmlar va tugmalarni qanday qilib jonlantirish sirlarini o'rganamiz! 🚀
+        </p>
+      </div>
+    </div>
+    
+    <!-- 2. Fun Fact -->
+    <div class="slide">
+      <div class="card">
+        <div class="text-[60px] mb-2">🎞️</div>
+        <h2 class="text-4xl font-bold mb-6 text-[#083036]">Qiziqarli Fakt!</h2>
+        <p class="text-2xl leading-relaxed font-semibold text-gray-700">
+          Animatsiya nima o'zi? Bu shunchaki juda ko'p rasmlarning tez-tez almashib ko'rsatilishidir!
+        </p>
+        <div class="mt-8 p-6 border-4 border-[#083036] rounded-xl bg-[#08E1F0] font-black text-2xl w-full text-[#083036]">
+          Ekranda sekundiga kamida 24 ta rasm almashsa, ko'zimiz uni harakatlanayotgandek qabul qiladi. CSS ham shunday ishlaydi! 👀
+        </div>
+      </div>
+    </div>
+    
+    <!-- 3. Transition vs Animation -->
+    <div class="slide">
+      <div class="card">
+        <h2 class="text-3xl font-bold mb-4 text-[#083036]">Transition vs Animation ⚔️</h2>
+        
+        <div class="grid grid-cols-2 gap-8 w-full text-left mt-2">
+          <div class="border-4 border-[#083036] p-6 rounded-2xl bg-[rgba(8,225,240,0.1)] flex flex-col items-center text-center">
+            <div class="transition-box mb-8 mt-4">Hover<br>Qil</div>
+            <h3 class="text-2xl font-black text-[#083036] mb-2">Transition</h3>
+            <p class="font-medium text-sm text-gray-700">Bu <b>Kauchuk rezina</b> ga o'xshaydi. Faqat bitta joydan ikkinchi joyga chuziladi va qo'yib yuborsangiz asliga qaytadi. O'zidan-o'zi ishlamaydi (Hover kerak).</p>
+          </div>
+          
+          <div class="border-4 border-[#08E1F0] p-6 rounded-2xl bg-[rgba(8,48,54,0.05)] flex flex-col items-center text-center">
+            <div class="animation-box mb-8 mt-4">Sakra</div>
+            <h3 class="text-2xl font-black text-[#083036] mb-2">Animation</h3>
+            <p class="font-medium text-sm text-gray-700">Bu xuddi <b>Kino</b> ga o'xshaydi. O'zidan o'zi boshlanadi, to'xtamasdan ishlayveradi va ming xil harakatni bitta qilib yozsa bo'ladi!</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- 4. @keyframes -->
+    <div class="slide">
+      <div class="card">
+        <h2 class="text-3xl font-bold mb-4 text-[#083036]">Ssenariy Yozamiz: @keyframes 📝</h2>
+        <p class="text-lg font-bold mb-4 text-gray-700">Kino qahramonlari nima qilishini biz <span class="badge">@keyframes</span> (Asosiy kadrlar) orqali yozib beramiz!</p>
+        
+        <div class="code-block w-full text-sm leading-relaxed">
+          <span style="color:rgba(255,255,255,0.5)">/* 'yugurish' degan nomli kino ssenariysi */</span>
+          <span style="color:#08E1F0">@keyframes</span> <span style="color:white">yugurish</span> {
+            <span style="color:#08E1F0">0%</span>   { transform: translateX(0px); background: red; } <span style="color:rgba(255,255,255,0.5)">/* Kino boshi */</span>
+            <span style="color:#08E1F0">50%</span>  { transform: translateX(100px); background: blue; } <span style="color:rgba(255,255,255,0.5)">/* Kino o'rtasi */</span>
+            <span style="color:#08E1F0">100%</span> { transform: translateX(200px); background: green; } <span style="color:rgba(255,255,255,0.5)">/* Kino oxiri */</span>
+          }
+        </div>
+        <p class="mt-4 text-sm font-bold text-gray-700 border-l-4 border-[#08E1F0] pl-4 text-left w-full">
+          Foizlar (%) - bu kinoning vaqti! Qahramon qaysi vaqtda qayerda bo'lishini ko'rsatadi.
+        </p>
+      </div>
+    </div>
+    
+    <!-- 5. Animation Properties -->
+    <div class="slide">
+      <div class="card">
+        <h2 class="text-3xl font-bold mb-4 text-[#083036]">Kinoni Boshqarish Pulti 🎛️</h2>
+        <p class="text-base font-bold mb-4 text-gray-700">Ssenariyni yozib bo'lgach, uni qahramonga (div) biriktiramiz.</p>
+        
+        <div class="grid grid-cols-1 gap-3 w-full text-left">
+          <div class="bg-gray-100 p-3 rounded-xl border-2 border-[#083036] flex items-center gap-4">
+            <b class="text-[#08E1F0] bg-[#083036] px-3 py-1 rounded-lg min-w-[180px] text-center">animation-name</b>
+            <span class="text-sm font-bold text-gray-700">Biz yaratgan ssenariy nomi (masalan: <i>yugurish</i>).</span>
+          </div>
+          <div class="bg-gray-100 p-3 rounded-xl border-2 border-[#083036] flex items-center gap-4">
+            <b class="text-[#08E1F0] bg-[#083036] px-3 py-1 rounded-lg min-w-[180px] text-center">animation-duration</b>
+            <span class="text-sm font-bold text-gray-700">Kino qancha davom etadi? (masalan: <i>2s</i> - 2 sekund).</span>
+          </div>
+          <div class="bg-gray-100 p-3 rounded-xl border-2 border-[#083036] flex items-center gap-4">
+            <b class="text-[#08E1F0] bg-[#083036] px-3 py-1 rounded-lg min-w-[180px] text-center">animation-delay</b>
+            <span class="text-sm font-bold text-gray-700">Kino qachon boshlanadi? Kechikish vaqti (masalan: <i>1s</i> kuting).</span>
+          </div>
+          <div class="bg-gray-100 p-3 rounded-xl border-2 border-[#083036] flex items-center gap-4">
+            <b class="text-[#08E1F0] bg-[#083036] px-3 py-1 rounded-lg min-w-[180px] text-center">iteration-count</b>
+            <span class="text-sm font-bold text-gray-700">Kino necha marta aylanadi? (<i>infinite</i> - to'xtamasdan aylanaveradi).</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- 6. Practical Loaders -->
+    <div class="slide">
+      <div class="card">
+        <h2 class="text-3xl font-bold mb-6 text-[#083036]">Tayyor Namunalar 🌟</h2>
+        
+        <div class="flex items-center justify-around w-full px-10 gap-10">
+          <div class="flex flex-col items-center gap-4">
+            <div class="loader-spinner"></div>
+            <p class="font-bold text-[#083036]">Aylanuvchi Loader<br><span class="text-xs font-normal text-gray-500">Sayt yuklanayotganda chiqadi</span></p>
+          </div>
+          
+          <div class="flex flex-col items-center gap-4">
+            <div style="animation: pulse 1.5s infinite alternate;" class="w-16 h-16 bg-[#08E1F0] rounded-full flex items-center justify-center font-bold border-4 border-[#083036]">SOS!</div>
+            <p class="font-bold text-[#083036]">Yurak urishi (Pulse)<br><span class="text-xs font-normal text-gray-500">Diqqatni tortuvchi tugma</span></p>
+          </div>
+        </div>
+        
+        <style>
+          @keyframes pulse { 0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(8,225,240,0.7); } 100% { transform: scale(1.2); box-shadow: 0 0 20px 10px rgba(8,225,240,0); } }
+        </style>
+      </div>
+    </div>
+    
+    <!-- 7. Interactive IDE -->
+    <div class="slide">
+      <div class="card" style="max-width: 95%;">
+        <h2 class="text-2xl font-bold text-[#083036] mb-2">Rejissyorlik qilib ko'ramiz! 🎬</h2>
+        <p class="text-sm font-bold bg-[#08E1F0] px-3 py-1 rounded inline-block text-[#083036]">@keyframes ichida 100% holatni o'zgartir va Ishga Tushir!</p>
+        
+        <div class="editor-container w-full">
+          <textarea id="ide-code" class="code-input">
+            <style>
+              .quti {
+                width: 80px; height: 80px;
+                background-color: #08E1F0;
+                border: 4px solid #083036;
+                margin: 50px auto;
+                border-radius: 12px;
+                
+                /* Kinoni ulaymiz: */
+                animation: raqsgaTush 2s infinite alternate;
+              }
+              
+              /* Ssenariy: */
+              @keyframes raqsgaTush {
+                0% { transform: translateX(-100px); background: #08E1F0; }
+                
+                /* VAZIFA: 100% holatni o'zgartirib ko'r! */
+                100% { transform: translateX(100px) rotate(180deg); background: #083036; border-radius: 50%; }
+              }
+            </style>
+            
+            <div class="quti"></div>
+          </textarea>
+          <div class="preview-box">
+            <iframe id="ide-preview"></iframe>
+          </div>
+        </div>
+        <button onclick="runIDE()" class="mt-4 px-8 py-3 bg-[#08E1F0] text-[#083036] border-4 border-[#083036] rounded-full font-black text-lg hover:scale-105 transition-transform flex gap-2 items-center">
+          <span>▶</span> Kinoni Qo'yish
+        </button>
+      </div>
+    </div>
+    
+    <!-- 8. Quiz -->
+    <div class="slide">
+      <div class="card">
+        <div class="text-[60px] mb-4">🎯</div>
+        <h2 class="text-3xl font-bold mb-4 text-[#083036]">Topishmoq vaqti!</h2>
+        <p class="text-lg font-bold mb-6 text-center border-4 border-[#083036] p-4 rounded-2xl bg-[#08E1F0]">
+          Animatsiyamiz to'xtamasdan cheksiz ishlashi uchun qaysi sehrli so'zni yozamiz?
+        </p>
+        <div class="grid grid-cols-2 gap-4 w-full max-w-3xl">
+          <button class="quiz-btn" onclick="checkAnswer(this, false)">A) animation-stop: never;</button>
+          <button class="quiz-btn" onclick="checkAnswer(this, false)">B) iteration-count: 100;</button>
+          <button class="quiz-btn" onclick="checkAnswer(this, true)">C) iteration-count: infinite;</button>
+          <button class="quiz-btn" onclick="checkAnswer(this, false)">D) time: forever;</button>
+        </div>
+        <div id="quiz-result" class="mt-6 text-2xl font-black h-8 flex items-center justify-center"></div>
+      </div>
+    </div>
+    
+    <!-- 9. Classwork -->
+    <div class="slide">
+      <div class="card">
+        <div class="bg-[#08E1F0] text-[#083036] px-6 py-2 rounded-full font-black text-xl mb-4 border-2 border-[#083036]">Sinf Ishi 🏫</div>
+        <h2 class="text-4xl font-black mb-6 text-[#083036]">Aylanuvchi Loader Yasaymiz ⏳</h2>
+        <ul class="text-left font-bold text-lg flex flex-col gap-4 bg-gray-50 p-6 rounded-xl border-4 border-[#08E1F0] w-full text-gray-700">
+          <li class="flex gap-4 items-center"><span class="text-[#08E1F0] bg-[#083036] rounded-full w-8 h-8 flex items-center justify-center shrink-0 text-white">1</span> HTML da bitta bo'sh <code>&lt;div class="loader"&gt;&lt;/div&gt;</code> ochamiz.</li>
+          <li class="flex gap-4 items-center"><span class="text-[#08E1F0] bg-[#083036] rounded-full w-8 h-8 flex items-center justify-center shrink-0 text-white">2</span> CSS da uni dumaloq qilib, tepa qismiga (border-top) qora rang, qolganiga och ko'k rang beramiz.</li>
+          <li class="flex gap-4 items-center"><span class="text-[#08E1F0] bg-[#083036] rounded-full w-8 h-8 flex items-center justify-center shrink-0 text-white">3</span> <code>@keyframes aylan { 100% {transform: rotate(360deg);} }</code> ssenariysini yozamiz.</li>
+          <li class="flex gap-4 items-center"><span class="text-[#08E1F0] bg-[#083036] rounded-full w-8 h-8 flex items-center justify-center shrink-0 text-white">4</span> Loader ga animatsiyani ulaymiz (linear va infinite orqali) !</li>
+        </ul>
+      </div>
+    </div>
+    
+    <!-- 10. Homework -->
+    <div class="slide">
+      <div class="card">
+        <h2 class="text-4xl font-black mb-6 text-[#083036]">Uy Vazifasi 🏠</h2>
+        
+        <div class="w-full bg-[#ffffff] border-4 border-[#08E1F0] rounded-2xl p-6 mb-4 text-left relative overflow-hidden">
+          <div class="absolute top-0 right-0 bg-[#08E1F0] text-[#083036] font-bold px-4 py-2 rounded-bl-2xl text-lg">Oson ⭐</div>
+          <h3 class="font-bold text-2xl mb-2 text-[#083036]">Fade-In Modal (Peshvoz chiqish)</h3>
+          <p class="font-medium text-base text-gray-700">Sayt yangilanganda o'rtada chiroyli xabar oynasi (Modal) sekin paydo bo'lsin. Buning uchun @keyframes da <code>opacity: 0</code> dan <code>opacity: 1</code> ga o'tuvchi animatsiya yozing.</p>
+        </div>
+        
+        <div class="w-full bg-[#083036] text-[#ffffff] border-4 border-[#08E1F0] rounded-2xl p-6 text-left relative overflow-hidden">
+          <div class="absolute top-0 right-0 bg-[#08E1F0] text-[#083036] font-bold px-4 py-2 rounded-bl-2xl text-lg">Qiyin 🔥</div>
+          <h3 class="font-bold text-2xl mb-2 text-[#08E1F0]">Tennis Koptogi (Bouncing)</h3>
+          <p class="font-medium text-base text-gray-300">Dumaloq koptok yasang. U tepadan pastga tushib, yana tepaga sakrasin (y-o'qi bo'yicha). Haqiqiy koptokdek ko'rinishi uchun <code>animation-timing-function: ease-in</code> va <code>alternate</code> lardan to'g'ri foydalaning!</p>
+        </div>
+      </div>
+    </div>
+    
+    <!-- 11. Summary -->
+    <div class="slide">
+      <div class="card">
+        <div class="text-[70px] mb-2">🏆</div>
+        <h2 class="text-4xl font-black mb-6 text-[#083036]">Nimalarni O'rgandik?</h2>
+        <div class="grid grid-cols-1 gap-4 w-full text-left font-bold mt-2 text-xl">
+          <div class="bg-[#08E1F0] p-4 rounded-xl border-4 border-[#083036] flex items-center gap-4 text-[#083036]">
+            <span class="bg-[#083036] text-[#ffffff] px-3 py-1 rounded-lg">1</span>
+            <b>Transition</b> — bu bitta harakat (faqat sabab bilan ishlaydi, masalan Hover).
+          </div>
+          <div class="bg-[#08E1F0] p-4 rounded-xl border-4 border-[#083036] flex items-center gap-4 text-[#083036]">
+            <span class="bg-[#083036] text-[#ffffff] px-3 py-1 rounded-lg">2</span>
+            <b>Animation & @keyframes</b> — to'laqonli kino ssenariysini yozish va oynash.
+          </div>
+          <div class="bg-[#08E1F0] p-4 rounded-xl border-4 border-[#083036] flex items-center gap-4 text-[#083036]">
+            <span class="bg-[#083036] text-[#ffffff] px-3 py-1 rounded-lg">3</span>
+            <b>duration, delay, infinite</b> — animatsiyaning tezligi va necha marta qaytarilishini boshqarish pultlari.
+          </div>
+        </div>
+      </div>
+    </div>
+    
+  </div>
+  
+  <!-- Controls -->
+  <div class="controls">
+    <button class="btn" id="prevBtn" onclick="changeSlide(-1)">← Oldingi</button>
+    <div class="dots" id="dots"></div>
+    <button class="btn" id="nextBtn" onclick="changeSlide(1)">Keyingi →</button>
+  </div>
+  
+  <script>
+    const shapesContainer = document.getElementById('shapes');
+    for(let i=0; i<8; i++) {
+      let shape = document.createElement('div');
+      shape.className = 'shape';
+      let size = Math.random() * 50 + 40;
+      shape.style.width = size + 'px';
+      shape.style.height = size + 'px';
+      shape.style.left = Math.random() * 100 + 'vw';
+      shape.style.animationDuration = (Math.random() * 10 + 5) + 's';
+      shape.style.animationDelay = '-' + (Math.random() * 10) + 's';
+      shapesContainer.appendChild(shape);
+    }
+    
+    let currentSlide = 0;
+    const slides = document.querySelectorAll('.slide');
+    const dotsContainer = document.getElementById('dots');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    
+    slides.forEach((_, i) => {
+      let dot = document.createElement('div');
+      dot.className = 'dot';
+      if(i === 0) dot.classList.add('active');
+      dotsContainer.appendChild(dot);
+    });
+    const dots = document.querySelectorAll('.dot');
+    
+    function updateSlider() {
+      slides.forEach((slide, i) => {
+        slide.classList.remove('active', 'prev');
+        if(i === currentSlide) {
+          slide.classList.add('active');
+        } else if(i < currentSlide) {
+          slide.classList.add('prev');
+        } else {
+          slide.style.transform = 'scale(0.95) translateY(30px)';
+        }
+      });
+      
+      dots.forEach((dot, i) => {
+        dot.classList.toggle('active', i === currentSlide);
+      });
+      
+      prevBtn.disabled = currentSlide === 0;
+      nextBtn.disabled = currentSlide === slides.length - 1;
+    }
+    
+    function changeSlide(dir) {
+      currentSlide += dir;
+      if(currentSlide < 0) currentSlide = 0;
+      if(currentSlide >= slides.length) currentSlide = slides.length - 1;
+      updateSlider();
+    }
+    
+    document.addEventListener('keydown', (e) => {
+      if(e.key === 'ArrowRight') changeSlide(1);
+      if(e.key === 'ArrowLeft') changeSlide(-1);
+    });
+    
+    function runIDE() {
+      const code = document.getElementById('ide-code').value;
+      const iframe = document.getElementById('ide-preview');
+      const doc = iframe.contentWindow.document;
+      doc.open();
+      doc.write(code);
+      doc.close();
+    }
+    setTimeout(runIDE, 500);
+    
+    function checkAnswer(btn, isCorrect) {
+      const resultBox = document.getElementById('quiz-result');
+      const allBtns = btn.parentElement.querySelectorAll('.quiz-btn');
+      
+      allBtns.forEach(b => {
+        b.classList.remove('wrong', 'correct');
+        b.disabled = true;
+      });
+      
+      if(isCorrect) {
+        btn.classList.add('correct');
+        resultBox.innerHTML = "To'g'ri! Infinite - cheksizlik belgisi! 🎉";
+        resultBox.style.color = "var(--primary)";
+      } else {
+        btn.classList.add('wrong');
+        resultBox.innerHTML = "Xato! Yaxshilab o'ylab ko'ring 😕";
+        resultBox.style.color = "var(--dark)";
+        setTimeout(() => {
+          allBtns.forEach(b => b.disabled = false);
+          btn.classList.remove('wrong');
+          resultBox.innerHTML = "";
+        }, 2000);
+      }
+    }
+    
+    updateSlider();
+  </script>
+</body>
+</html>
